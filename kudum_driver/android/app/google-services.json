@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "270773362489",
+    "project_id": "kudum-10a0c",
+    "storage_bucket": "kudum-10a0c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270773362489:android:2f8ff3489707655f7152e8",
+        "android_client_info": {
+          "package_name": "com.example.kudum_driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-oChOGnPvxsWtztIuTESGlj1aHZSQp7U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

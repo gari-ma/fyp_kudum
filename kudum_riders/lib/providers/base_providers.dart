@@ -1,0 +1,38 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riders_app/api/alert_notification_api.dart';
+import 'package:riders_app/api/chat_api.dart';
+import 'package:riders_app/api/chat_thread_api.dart';
+import 'package:riders_app/api/discount_api.dart';
+import 'package:riders_app/api/impl/remote_alert_notification_api.dart';
+import 'package:riders_app/api/impl/remote_discount_api.dart';
+import 'package:riders_app/api/impl/remote_driver_api.dart';
+import 'package:riders_app/api/impl/remote_review_api.dart';
+import 'package:riders_app/api/impl/remote_ride_request_api.dart';
+import 'package:riders_app/api/impl/remote_service_category_api.dart';
+import 'package:riders_app/api/impl/remote_services_forms_api.dart';
+import 'package:riders_app/api/impl/remote_user_api.dart';
+import 'package:riders_app/api/impl/ws_chat_api.dart';
+import 'package:riders_app/api/review_api.dart';
+import 'package:riders_app/api/ride_request_api.dart';
+import 'package:riders_app/api/service_category_api.dart';
+import 'package:riders_app/api/services_forms_api.dart';
+import 'package:riders_app/api/user_api.dart';
+
+import '../api/auth_api.dart';
+import '../api/current_ride_api.dart';
+import '../api/driver_api.dart';
+import '../api/impl/remote_auth_api.dart';
+import '../api/impl/remote_current_ride_api.dart';
+
+final authApiProvider = Provider<AuthApi>((ref) => RemoteAuthApi());
+final serviceApiProvider = Provider<ServiceCategoryApi>((ref) => RemoteServiceCategoryApi());
+final userApiProvider = Provider<UserApi>((ref) => RemoteUserApi());
+final discountApiProvider = Provider<DiscountApi>((ref) => RemoteDiscountApi());
+final driverApiProvider = Provider<DriverApi>((ref) => RemoteDriverApi());
+final serviceFormApiProvider = Provider<ServicesFormsApi>((ref) => RemoteServicesFormsApi());
+final rideRequestApiProvider = Provider<RideRequestApi>((ref) => RemoteRideRequestApi());
+final currentRideApiProvider = Provider<CurrentRideApi>((ref) => RemoteCurrentRideApi());
+final chatApiProvider = ProviderFamily<ChatApi, String>((ref, channel) => WsChatApi(channel));
+final chatThreadApiProvider = Provider<ChatThreadApi>((ref) => RestChatThreadApi());
+final reviewApiProvider = Provider<ReviewApi>((ref) => RemoteReviewApi());
+final alertApiProvider = Provider<AlertNotificationApi>((ref) => RemoteAlertNotificationApi());
